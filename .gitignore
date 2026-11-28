@@ -10,3 +10,5 @@ __pycache__/
 sahana/results/model/models/
 .DS_Store
 results/model/models/
+**/.DS_Store
+**/__pycache__/
