@@ -1,0 +1,11 @@
+{
+  "best": "E4",
+  "label": "E4 medium + 1M rows",
+  "plan": [
+    {
+      "features": "medium",
+      "target": "target",
+      "n_rows": 1000000
+    }
+  ]
+}
