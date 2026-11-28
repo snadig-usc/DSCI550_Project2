@@ -1,0 +1,7 @@
+numerapi
+pandas>=2.2
+pyarrow
+numpy
+scipy
+lightgbm
+matplotlib

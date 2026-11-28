@@ -1,0 +1,3 @@
+,mean,std,sharpe,max_drawdown,pct_weeks_positive,n_dates,mean_diff,t_stat,pct_weeks_better
+B0 baseline,0.00377,0.01123,0.33562,0.21323,0.59893,187.0,,,
+E4 medium + 1M rows,0.01769,0.01328,1.33247,0.0389,0.92513,187.0,0.01392,13.29103,0.82888

@@ -1,0 +1,13 @@
+model,seed,period,mean_corr
+B0 baseline,7,tuning,0.00715
+B0 baseline,7,holdout,0.00377
+B0 baseline,19,tuning,0.00832
+B0 baseline,19,holdout,0.00838
+B0 baseline,43,tuning,0.00499
+B0 baseline,43,holdout,0.01015
+E4 medium + 1M rows,7,tuning,0.02488
+E4 medium + 1M rows,7,holdout,0.01769
+E4 medium + 1M rows,19,tuning,0.02009
+E4 medium + 1M rows,19,holdout,0.01692
+E4 medium + 1M rows,43,tuning,0.02026
+E4 medium + 1M rows,43,holdout,0.01839

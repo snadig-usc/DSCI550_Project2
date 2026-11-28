@@ -1,0 +1,6 @@
+round,slot,model,predictions,time,status
+1408,sahana_main,FINAL_BEST,7044,2026-11-27T15:51,not uploaded
+1409,sahana_baseline,FINAL_B0,7030,2026-11-28T13:18,uploaded (039c2d66-b5b0-4586-bc1d-2b839a18851a)
+1409,sahana_main,FINAL_BEST,7030,2026-11-28T13:18,uploaded (c46f26fa-1418-44bd-a8c9-b9018a62a4ac)
+1409,sahana_baseline,FINAL_B0,7030,2026-11-28T13:23,uploaded (c06fab0d-945d-48df-ac59-9c1f6f7268d1)
+1409,sahana_main,FINAL_BEST,7030,2026-11-28T13:23,uploaded (07da3ee6-4d79-4489-81ab-48e9c02cc66e)

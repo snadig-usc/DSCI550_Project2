@@ -1,0 +1,12 @@
+data/
+results/model/models/
+.venv/
+__pycache__/data/
+**/data/
+*.parquet
+.venv/
+**/.venv/
+__pycache__/
+sahana/results/model/models/
+.DS_Store
+results/model/models/
