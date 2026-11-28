@@ -41,8 +41,9 @@ the presentation.
 
 ```
 DSCI550_Project2/
-├── README.md                     this file
-├── code/                       end-to-end pipeline (data → EDA → models → holdout → live)
+├── README.md
+├── requirements.txt
+├── code/
 │   ├── common.py                 shared settings, CORR metric, train/predict helpers
 │   ├── 01_download.py
 │   ├── 02_eda.py
@@ -51,22 +52,16 @@ DSCI550_Project2/
 │   ├── 05_holdout.py
 │   ├── 05b_seed_check.py
 │   ├── 05c_refit_final.py
-│   ├── 06_submit_live.py
-│   ├── requirements.txt
-│   ├── data/                     downloaded and processed data (NOT in Git)
-│   ├── results/
-│   │   ├── eda/                  EDA figures + summary.json
-│   │   ├── model/                metrics tables, figures, split manifest, saved models
-│   │   └── live/                 live prediction CSVs + submissions_log.csv
-│   └── docs/data_guide.md        plain-language description of the data
-├── XinchenGeng_*baseline/        baseline archives, audits and reports (Xinchen Geng)
-├── XinchenGeng_baseline_live_*/  baseline live prediction handoffs
-├── optimized_model_round1399/    optimized LightGBM ensemble candidate
-├── numerai_submissions/          receipts for team website submissions
-└── downloads/                    ZIP handoff bundles
+│   └── 06_submit_live.py
+├── data/                         downloaded and processed data (NOT in Git)
+├── results/
+│   ├── eda/                      EDA figures + summary.json
+│   ├── model/                    metrics tables, figures, split manifest, saved models
+│   └── live/                     live prediction CSVs + submissions_log.csv
+└── docs/
+    ├── data_guide.md             plain-language description of the data
+    └── DSCI550_Numerai_Project2_Proposal.pdf
 ```
-
-Each team folder has its own README with details for that work.
 
 ---
 
@@ -101,8 +96,8 @@ maximum drawdown of cumulative CORR, and share of positive weeks. Typical good v
 Requires Python 3.10+ and about 8 GB of free disk space. 16 GB of RAM is recommended.
 
 ```bash
-git clone https://github.com/gengx-prog/DSCI550_Project2.git
-cd DSCI550_Project2/sahana
+git clone https://github.com/snadig-usc/DSCI550_Project2.git
+cd DSCI550_Project2
 
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -117,8 +112,7 @@ python -c "import lightgbm, numerapi, pandas, pyarrow, scipy, matplotlib; print(
 
 ## Running the pipeline
 
-Run every command from the `sahana/` folder, in order. Each step saves its outputs to `results/`, so a
-later step can be rerun without repeating earlier ones.
+Run every command from the project root (`DSCI550_Project2/code/`), in order.
 
 | Step | Command | What it does | Main outputs | Approx. time |
 |---|---|---|---|---|
