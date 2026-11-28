@@ -42,7 +42,7 @@ the presentation.
 ```
 DSCI550_Project2/
 ├── README.md                     this file
-├── sahana/                       end-to-end pipeline (data → EDA → models → holdout → live)
+├── code/                       end-to-end pipeline (data → EDA → models → holdout → live)
 │   ├── common.py                 shared settings, CORR metric, train/predict helpers
 │   ├── 01_download.py
 │   ├── 02_eda.py
