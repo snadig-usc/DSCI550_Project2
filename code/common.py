@@ -14,7 +14,7 @@ from scipy.stats import norm
 
 # ---------- folders ----------
 VERSION = "v6.0"
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / VERSION       # files from Numerai (not committed to Git)
 PROCESSED = ROOT / "data" / "processed"     # train / tune / hold splits (not committed)
 EDA_DIR = ROOT / "results" / "eda"
