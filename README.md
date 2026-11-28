@@ -1,13 +1,11 @@
 # DSCI 550 Project 2: Numerai Classic v6
 
-An end-to-end empirical study on **Numerai Classic**, an ongoing machine learning tournament in which
-participants rank about 7,000 global stocks each week by their expected performance over the next
-60 business days, using anonymized features. The project builds a leakage-safe evaluation pipeline,
-tests one-at-a-time changes to Numerai's official LightGBM example model, and submits predictions to
-the live tournament.
+An end-to-end empirical study on **Numerai Classic**, an ongoing machine learning tournament in which participants rank about 7,000 global stocks each week by their expected  performance over the next 60 business days, using anonymized features. The project builds a leakage-safe evaluation pipeline, tests one-at-a-time changes to Numerai's official LightGBM example model, and submits predictions to the live tournament.
 
-**Research question:** Do changes in feature selection and model design improve out-of-sample
-Numerai CORR consistently across market periods, and are those improvements visible in live scoring?
+**Research questions:** 
+
+- Do changes in feature selection and model design improve out-of-sample?
+- Numerai CORR consistently across market periods, and are those improvements visible in live scoring?
 
 ---
 
@@ -20,8 +18,8 @@ Numerai CORR consistently across market periods, and are those improvements visi
 | Zheyu Chen | zheyuc@usc.edu | **Model Improvement**: experiment with feature sets, target columns and model combinations |
 | Zexu Gao | zexugao@usc.edu | **Live Submissions & Evaluation**: manage live submissions, track leaderboard scores, compare baseline and improved models |
 
-All members share experiment design, code review, interpretation of results, the final report and
-the presentation.
+All members share experiment design, code review, interpretation of results, the final report and the presentation.
+Roles above are as assigned in the project proposal.
 
 ---
 
@@ -56,7 +54,8 @@ DSCI550_Project2/
 ├── data/                         downloaded and processed data (NOT in Git)
 ├── results/
 │   ├── eda/                      EDA figures + summary.json
-│   ├── model/                    metrics tables, figures, split manifest, saved models
+│   ├── model/                    metrics tables, figures, split manifest
+│   │   └── models/               trained LightGBM models (included in Git)
 │   └── live/                     live prediction CSVs + submissions_log.csv
 └── docs/
     ├── data_guide.md             plain-language description of the data
@@ -112,18 +111,19 @@ python -c "import lightgbm, numerapi, pandas, pyarrow, scipy, matplotlib; print(
 
 ## Running the pipeline
 
-Run every command from the project root (`DSCI550_Project2/code/`), in order.
+Run every command from the project root (`DSCI550_Project2/`), in order. Each step saves its
+outputs to `results/`, so a later step can be rerun without repeating earlier ones.
 
 | Step | Command | What it does | Main outputs | Approx. time |
 |---|---|---|---|---|
-| 1 | `python 01_download.py` | Downloads `features.json`, `train.parquet`, `validation.parquet` (about 3.5 GB). Resumes if interrupted. | `data/raw/v6.0/` | 5-10 min |
-| 2 | `python 02_eda.py` | Dataset size, stocks per week, target buckets, countries, feature-target correlation by year, sign flips | Figures 1-3, A1-A2, `results/eda/summary.json`, `docs/data_guide.md` | 3-5 min |
-| 3 | `python 03_prepare.py` | Builds train / tuning / holdout splits with 65-business-day gaps; checks for duplicates and date overlap | `data/processed/*.parquet`, `results/model/split_manifest.json`, Figures 4-5 | 3-6 min |
-| 4 | `python 04_experiments.py` | Trains baseline B0 and experiments E1-E4; scores them on tuning; picks the best | `table2_tuning_metrics.csv`, `best.json`, Figures 6 and 10, saved models | 15-40 min |
-| 5 | `python 05_holdout.py` | **Run once.** Scores the baseline and the best model on the untouched holdout | `table3_holdout_metrics.csv`, `holdout_by_year.csv`, `worst_period.json`, Figures 7-9 | ~5 min |
-| 5b | `python 05b_seed_check.py` | Retrains the baseline and the best model with seeds 7, 19, 43 to measure stability | `seed_check.csv` | 30-60 min |
-| 5c | `python 05c_refit_final.py` | Refits both models on **all** weeks with a known target, for live use only | models `FINAL_B0`, `FINAL_BEST` | 10-20 min |
-| 6 | `python 06_submit_live.py ...` | Downloads the current round's live data, predicts, optionally uploads | `results/live/round<N>_<slot>.csv`, `submissions_log.csv` | ~1 min |
+| 1 | `python code/01_download.py` | Downloads `features.json`, `train.parquet`, `validation.parquet` (about 3.5 GB). Resumes if interrupted. | `data/raw/v6.0/` | 5-10 min |
+| 2 | `python code/02_eda.py` | Dataset size, stocks per week, target buckets, countries, feature-target correlation by year, sign flips | Figures 1-3, A1-A2, `results/eda/summary.json`, `docs/data_guide.md` | 3-5 min |
+| 3 | `python code/03_prepare.py` | Builds train / tuning / holdout splits with 65-business-day gaps; checks for duplicates and date overlap | `data/processed/*.parquet`, `results/model/split_manifest.json`, Figures 4-5 | 3-6 min |
+| 4 | `python code/04_experiments.py` | Trains baseline B0 and experiments E1-E4; scores them on tuning; picks the best | `table2_tuning_metrics.csv`, `best.json`, Figures 6 and 10, saved models | 15-40 min |
+| 5 | `python code/05_holdout.py` | **Run once.** Scores the baseline and the best model on the untouched holdout | `table3_holdout_metrics.csv`, `holdout_by_year.csv`, `worst_period.json`, Figures 7-9 | ~5 min |
+| 5b | `python code/05b_seed_check.py` | Retrains the baseline and the best model with seeds 7, 19, 43 to measure stability | `seed_check.csv` | 30-60 min |
+| 5c | `python code/05c_refit_final.py` | Refits both models on **all** weeks with a known target, for live use only | models `FINAL_B0`, `FINAL_BEST` | 10-20 min |
+| 6 | `python code/06_submit_live.py ...` | Downloads the current round's live data, predicts, optionally uploads | `results/live/round<N>_<slot>.csv`, `submissions_log.csv` | ~1 min |
 
 ### Expected checkpoints
 - Step 3 prints **tuning: 183 dates (2019-04-05 to 2022-09-30)**. The holdout starts 2023-01-06,
@@ -218,6 +218,7 @@ E4's worst seed beats B0's best seed.
 3. Copy the public ID and secret key. **Never commit keys or paste them into code.**
 
 ### Each round (Tuesday to Saturday)
+Run from the project root:
 ```bash
 export NUMERAI_PUBLIC_ID="..."
 export NUMERAI_SECRET_KEY="..."
@@ -226,16 +227,18 @@ export NUMERAI_SECRET_KEY="..."
 python -c "from numerapi import NumerAPI; print(list(NumerAPI().get_models()))"
 
 # dry run (no upload)
-python 06_submit_live.py --model FINAL_BEST --slot <name>_main
+python code/06_submit_live.py --model FINAL_BEST --slot <name>_main
 
 # upload both
-python 06_submit_live.py --model FINAL_B0   --slot <name>_baseline --upload
-python 06_submit_live.py --model FINAL_BEST --slot <name>_main     --upload
+python code/06_submit_live.py --model FINAL_B0   --slot <name>_baseline --upload
+python code/06_submit_live.py --model FINAL_BEST --slot <name>_main     --upload
 ```
 - You can upload several times in a round. Only the latest valid submission counts.
 - Live scores resolve about 60 business days after submission, so rounds entered in Nov-Dec 2026
   finish scoring around Feb 2027.
 - Every run appends a row to `results/live/submissions_log.csv`.
+
+**Status:** round 1409 (Nov 28, 2026), both models accepted with 7,030 predictions each. Scores pending.
 
 ---
 
@@ -246,7 +249,8 @@ python 06_submit_live.py --model FINAL_BEST --slot <name>_main     --upload
 | `Insufficient permission for read_user_info` | The API key is missing the **View user info** scope. Revoke it and create a new key. |
 | `KeyError: '<slot>'` when uploading | The `--slot` name doesn't match the model name on numer.ai. Use the names printed by the check command. |
 | `live.parquet` is about twice its normal size | numerapi resumed onto an old file. `06_submit_live.py` deletes the old file before downloading, so update to the current version of the script. |
-| Out of memory in step 3, 4 or 5c | Close other applications, or lower `n_rows` for E2/E4 in `04_experiments.py` (for example to 600,000). |
+| Script can't find `data/raw/v6.0/...` | Run commands from the project root, and check that `code/common.py` sets `ROOT = Path(__file__).resolve().parent.parent`. |
+| Out of memory in step 3, 4 or 5c | Close other applications, or lower `n_rows` for E2/E4 in `code/04_experiments.py` (for example to 600,000). |
 | `libomp` error on macOS | `brew install libomp` |
 | Numbers differ slightly from the tables above | Expected if the data was downloaded later (more holdout weeks) or with a different seed. |
 
@@ -254,8 +258,7 @@ python 06_submit_live.py --model FINAL_BEST --slot <name>_main     --upload
 
 ## Reproducibility notes
 - Fixed random seed (7) for row sampling and LightGBM; seed sensitivity is reported separately.
-- Data files, processed splits and saved model files are excluded from Git (`.gitignore`).
-  Rerunning steps 1-5 regenerates them.
+- Data files and processed splits are excluded from Git (`.gitignore`); rerunning steps 1 and 3 regenerates them. Trained models are included in `results/model/models/`, so step 6 can run without retraining.
 - `results/model/split_manifest.json` and `results/eda/summary.json` record the exact dates and row
   counts of each run.
 
